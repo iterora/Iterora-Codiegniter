@@ -2,6 +2,8 @@
 
 namespace Config;
 
+use App\Security\Authenticator\FormAuthenticationFilter;
+use App\Security\Authorization\AuthorizationFilter;
 use CodeIgniter\Config\Filters as BaseFilters;
 use CodeIgniter\Filters\Cors;
 use CodeIgniter\Filters\CSRF;
@@ -34,6 +36,8 @@ class Filters extends BaseFilters
         'forcehttps'    => ForceHTTPS::class,
         'pagecache'     => PageCache::class,
         'performance'   => PerformanceMetrics::class,
+        'authentication'=> FormAuthenticationFilter::class,
+        'authorization'=>AuthorizationFilter::class
     ];
 
     /**
@@ -73,7 +77,7 @@ class Filters extends BaseFilters
     public array $globals = [
         'before' => [
             // 'honeypot',
-            // 'csrf',
+             'csrf',
             // 'invalidchars',
         ],
         'after' => [
