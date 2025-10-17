@@ -24,12 +24,12 @@ class StaticUserProvider implements UserProviderInterface
 
         $this->logger    = MonologConfiguration::getSecurityLogger();
         $this->users = [
-            1 => ['email' => 'admin@gmail.com', 'id'=>1,'status'=>true,
+            1 => ['email' => 'admin@gmail.com', 'user_id'=>1,'status'=>true,
                 'password' => $passwordEncoder->hash("admin12345"),
-                'roles' => ['ROLE_ADMIN']],
-            2 => ['email' => 'user@gmail.com', 'id'=>2,'status'=>true,
+                'role' => ['ROLE_ADMIN']],
+            2 => ['email' => 'user@gmail.com', 'user_id'=>2,'status'=>true,
                 'password' => $passwordEncoder->hash("user12345"),
-                'roles' => ['ROLE_USER']],
+                'role' => ['ROLE_USER']],
         ];
     }
     public function refreshUser(UserInterface $user): UserInterface

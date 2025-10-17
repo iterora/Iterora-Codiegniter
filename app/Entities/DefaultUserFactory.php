@@ -11,11 +11,11 @@ class DefaultUserFactory implements UserFactoryInterface
     public function createFromArray(array $data): UserInterface
     {
         $user =  new User();
-        $user->setId($data['id']);
+        $user->setId($data['user_id']);
         $user->setStatus($data['status']);
         $user->setEmail($data['email']);
         $user->setPassword($data['password']);
-        $user->setRoles($data['roles']);
+        $user->setRoles($data['role']);
 
         return $user;
     }

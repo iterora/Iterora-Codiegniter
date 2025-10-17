@@ -1,9 +1,10 @@
 <?php
 
-namespace App\Controllers;
+namespace App\Controllers\Security;
 
 use App\ApplicationConfiguration\MonologConfiguration;
 use App\ApplicationConfiguration\SecurityConfig;
+use App\Controllers\BaseController;
 use App\Security\SecurityConfigurationResolver;
 use Monolog\Logger;
 

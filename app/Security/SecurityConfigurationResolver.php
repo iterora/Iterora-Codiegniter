@@ -3,6 +3,7 @@
 namespace App\Security;
 
 use App\ApplicationConfiguration\SecurityConfig;
+use CodeIgniter\Model;
 use Symfony\Component\PasswordHasher\PasswordHasherInterface;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorage;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
@@ -15,6 +16,7 @@ class SecurityConfigurationResolver
     private static ?SecurityConfigurationResolver $configurationResolver=null;
     private ?SecurityConfig $securityConfig=null;
     private ?UserProviderInterface $userProvider = null;
+    private ?Model $userModel                    = null;
     private ?UserFactoryInterface $userFactory = null;
     private ?TokenStorageInterface $tokenStorage;
     private ?PasswordHasherInterface $passwordHasher=null;
@@ -37,6 +39,15 @@ class SecurityConfigurationResolver
             $this->userImplementataion = new $class();
         }
         return $this->userImplementataion;
+    }
+
+    public function getUserModel()
+    {
+        if ($this->userModel == null){
+            $class = $this->securityConfig->userModelClass;
+            $this->userModel = new $class;
+        }
+        return $this->userModel;
     }
 
     public function getRoleVoter(): RoleVoter
