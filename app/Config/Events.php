@@ -2,9 +2,11 @@
 
 namespace Config;
 
+use App\ApplicationConfiguration\MonologConfiguration;
 use CodeIgniter\Events\Events;
 use CodeIgniter\Exceptions\FrameworkException;
 use CodeIgniter\HotReloader\HotReloader;
+use CodeIgniter\HTTP\IncomingRequest;
 
 /*
  * --------------------------------------------------------------------
