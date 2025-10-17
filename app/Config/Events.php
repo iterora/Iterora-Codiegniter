@@ -53,3 +53,11 @@ Events::on('pre_system', static function (): void {
         }
     }
 });
+
+
+Events::on('pre_system',function (){
+    $request = service('request');
+    if ($request instanceof IncomingRequest){
+        MonologConfiguration::init($request);
+    }
+});
