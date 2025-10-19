@@ -2,103 +2,99 @@
 
 namespace App\Controllers\Api;
 
-
-use App\ApplicationConfiguration\MonologConfiguration;
-use CodeIgniter\HTTP\ResponseInterface;
+use CodeIgniter\Controller;
+use CodeIgniter\RESTful\BaseResource;
 use CodeIgniter\RESTful\ResourceController;
-use Monolog\Logger;
 
-abstract class BaseApiController extends ResourceController
+class ApiBaseController extends BaseResource
 {
-    protected Logger $log;
-
-    public function __construct()
+    public function responseCreated(string $message="berhasil dibuat",
+                                    array $data=null)
     {
-        $this->logger = MonologConfiguration::getApplicationLogger();
+        return $this->response
+            ->setJSON([
+                'success'=>true,
+                'code'=>201,
+                'message'=>$message,
+                'data'=>$data,
+                'error'=>null,
+                'meta'=>[
+                    'path'=>current_url()
+                ]
+            ])
+            ->setStatusCode(201)
+            ->send();
     }
 
-    protected function responseSuccess($data,$message='')
+    public function responseUpdated(string $message="berhasil diupdate",
+                                    array $data=null)
     {
-        return $this->respond([
-            'status'  => 'success',
-            'message' => $message,
-            'data'    => $data
-        ], 200);
+        return $this->response
+            ->setJSON([
+                'success'=>true,
+                'code'=>204,
+                'message'=>$message,
+                'data'=>$data,
+                'error'=>null,
+                'meta'=>[
+                    'path'=>current_url()
+                ]
+            ])
+            ->setStatusCode(204)
+            ->send();
     }
 
-    protected function responseCreated($data = null,  $message = '')
+    public function responseDeleted(string $message="berhasil dihapus",
+                                    array $data=null)
     {
-        return $this->respond([
-            'status'  => 'success',
-            'message' => $message,
-            'data'    => $data
-        ], $this->codes['created']);
+        return $this->response
+            ->setJSON([
+                'success'=>true,
+                'code'=>204,
+                'message'=>$message,
+                'data'=>$data,
+                'error'=>null,
+                'meta'=>[
+                    'path'=>current_url()
+                ]
+            ])
+            ->setStatusCode(204)
+            ->send();
     }
 
-    protected function responseFail( $message)
+    public function responseShow(string $message="berhasil",
+                                    array $data=null)
     {
-        return $this->respond([
-            'status'  => 'error',
-            'message' => $message
-        ], 400);
+        return $this->response
+            ->setJSON([
+                'success'=>true,
+                'code'=>200,
+                'message'=>$message,
+                'data'=>$data,
+                'error'=>null,
+                'meta'=>[
+                    'path'=>current_url()
+                ]
+            ])
+            ->setStatusCode(200)
+            ->send();
     }
 
-    protected function responseDeleted($data = null, $message="")
+    public function responseValidation(string $message="gagal",
+                                        array $error=null)
     {
-        return $this->respond([
-            'status'  => 'success',
-            'message' => $message
-        ], $this->codes['deleted']);
+        return $this->response
+            ->setJSON([
+                'success'=>true,
+                'code'=>400,
+                'message'=>$message,
+                'data'=>null,
+                'error'=>$error,
+                'meta'=>[
+                    'path'=>current_url()
+                ]
+            ])
+            ->setStatusCode(400)
+            ->send();
     }
-
-    protected function responseUpdated($data = null,  $message = '')
-    {
-        return $this->respond([
-            'status'  => 'success',
-            'message' => $message,
-            'data'    => $data
-        ], $this->codes['updated']);
-    }
-
-    protected function responseFailServerError(string $description = 'Internal Server Error'): ResponseInterface
-    {
-        return $this->respond([
-            'status'  => 'error',
-            'message' => $description
-        ], $this->codes['server_error']);
-    }
-
-    protected function responseFailValidationErrors($errors,  $message = 'Validation failed')
-    {
-        return $this->respond([
-            'status'  => 'error',
-            'message' => $message,
-            'errors'  => $errors
-        ], $this->codes['invalid_data']);
-    }
-
-    protected function responseFailNotFound(string $message="Not found")
-    {
-        return $this->respond([
-            'status'  => 'error',
-            'message' => $message
-        ], $this->codes['resource_not_found']);
-    }
-
-    protected function responseFailForbidden(string $message="Forbidden")
-    {
-        return $this->respond([
-            'status'  => 'error',
-            'message' => $message
-        ], $this->codes['forbidden']);
-    }
-
-    protected function responseFailUnauthorized(string $message="Unauthorized")
-    {
-        return $this->respond([
-            'status'  => 'error',
-            'message' => $message
-        ], $this->codes['unauthorized']);
-    }
-
 }
