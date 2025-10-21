@@ -8,7 +8,10 @@
     min-height: 27rem;
     max-height: 33rem;
 }
-
+.header-table{
+    display: flex;
+    justify-content: space-between;
+}
 .dashboard-table .subhead{
     display: flex;
     justify-content: flex-end;
@@ -20,28 +23,19 @@
     background-color: color-mix(in srgb, var(--bg-layer2), transparent 50%);
 }
 
-.btn-actions{
-    padding: var(--spacing-8) var(--spacing-8);
-    border-radius: var(--border-radius-6px);
-    border:1px solid var(--border);
-    cursor: pointer;
-}
-
-
-.pagination {
-    padding: var(--spacing-20);
+.actions ul{
     display: flex;
-    justify-content: space-between;
     gap: var(--spacing-8);
 }
-
-.pagination button {
-    padding: var(--spacing-8) var(--spacing-16);
-    border: 1px solid var(--border);
-    border-radius: var(--border-radius-6px);
-    background: transparent;
+.actions ul li{
     cursor: pointer;
+    display: flex;
+    gap: var(--spacing-4);
+    align-items: center;
 }
-.detail-page{
-    font-size:14px;
+.actions .delete{
+    color: var(--danger);
+}
+.actions .edit{
+    color: var(--success);
 }

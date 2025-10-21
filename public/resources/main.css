@@ -1,4 +1,4 @@
-/* css/reset.css */
+/* base/reset.css */
 * {
   margin: 0;
   padding: 0;
@@ -154,7 +154,7 @@ h6 {
   line-height: 1.2;
 }
 
-/* css/root.css */
+/* base/root.css */
 :root {
   --border-radius-3px:3px;
   --border-radius-6px:6px;
@@ -219,7 +219,7 @@ hr {
   margin: var(--spacing-4) auto;
 }
 
-/* css/buttons.css */
+/* components/buttons.css */
 button {
   color: inherit;
   font-size: inherit;
@@ -237,7 +237,7 @@ button {
   border: 1px solid var(--border);
   transition: all 0.2s ease-in-out;
   background-color: var(--bg-layer1);
-  color: #fff;
+  color: white;
 }
 body.light .btn {
   color: #000;
@@ -253,6 +253,11 @@ body.light .btn:focus {
 .btn:disabled {
   pointer-events: none;
   opacity: .65;
+}
+.btn-danger {
+  background-color: var(--danger);
+  border: 1px solid var(--danger);
+  color: white !important;
 }
 .btn-primary,
 body.light .btn-primary {
@@ -272,74 +277,97 @@ body.light .btn-primary {
   padding: var(--spacing-12) var(--spacing-20);
   font-size: var(--font-24);
 }
-.btn-close {
-  width: 1em;
-  height: 1em;
-  background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23787474'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414'/%3e%3c/svg%3e");
-  background-repeat: no-repeat;
-  background-size: 1em;
-}
 
-/* css/alert.css */
+/* components/alert.css */
 .alert {
-  background: transparent;
-  display: block;
+  background: var(--bg-layer1);
+  display: flex;
+  justify-content: space-between;
+  top: 0;
+  right: 0;
+  z-index: 999;
   padding: var(--spacing-8) var(--spacing-16);
   margin-bottom: var(--spacing-12);
   border-radius: var(--border-radius-6px);
   border: 1px solid var(--border);
-  color: color-mix(in srgb, #fff, transparent 15%);
+  color: var(--text);
   font-weight: 400;
+  width: 20rem;
   svg {
     width: var(--icon-small);
     height: var(--icon-small);
-    fill: color-mix(in srgb, #fff, transparent 15%);
   }
 }
-body.light .alert {
-  color: color-mix(in srgb, #fff, transparent 7%);
+.alert.active {
+  display: none;
+}
+.alert-content {
+  display: flex;
+  gap: var(--spacing-12);
+  align-items: center;
 }
 .alert-danger {
-  border: 1px solid var(--danger);
-  background: color-mix(in srgb, var(--danger), transparent 15%);
+  svg {
+    color: var(--danger);
+  }
 }
 .alert-info {
-  border: 1px solid var(--info);
-  background: color-mix(in srgb, var(--info), transparent 15%);
+  svg {
+    color: var(--info);
+  }
 }
 .alert-success {
-  border: 1px solid var(--success);
-  background: color-mix(in srgb, var(--success), transparent 15%);
+  svg {
+    color: var(--success);
+  }
 }
 .alert-warning {
-  border: 1px solid var(--warning);
-  background: color-mix(in srgb, var(--warning), transparent 15%);
+  svg {
+    color: var(--warning);
+  }
 }
 
-/* css/badge.css */
+/* components/badge.css */
 .badge-status {
   padding: var(--spacing-4) var(--spacing-8);
   border-radius: var(--border-radius-6px);
-  color: color-mix(in srgb, #fff, transparent 30%);
-  font-weight: 400;
-}
-body.light .badge-status {
-  color: #fff;
+  font-weight: 500;
+  font-size: 14px;
 }
 .badge-status-warning {
-  background: color-mix(in srgb, var(--warning), transparent 20%);
+  background: color-mix(in srgb, var(--warning), transparent 70%);
+  color: color-mix(in srgb, var(--warning), white 50%);
+  border: 1px solid color-mix(in srgb, var(--warning), transparent 50%);
+}
+body.light .badge-status-warning {
+  color: var(--warning);
 }
 .badge-status-danger {
-  background: color-mix(in srgb, var(--danger), transparent 20%);
+  background: color-mix(in srgb, var(--danger), transparent 70%);
+  color: color-mix(in srgb, var(--danger), white 50%);
+  border: 1px solid color-mix(in srgb, var(--danger), transparent 50%);
+}
+body.light .badge-status-danger {
+  color: var(--danger);
 }
 .badge-status-info {
-  background: color-mix(in srgb, var(--info), transparent 20%);
+  background: color-mix(in srgb, var(--info), transparent 70%);
+  color: color-mix(in srgb, var(--info), white 50%);
+  border: 1px solid color-mix(in srgb, var(--info), transparent 50%);
+}
+body.light .badge-status-info {
+  color: var(--info);
 }
 .badge-status-success {
-  background: color-mix(in srgb, var(--success), transparent 20%);
+  background: color-mix(in srgb, var(--success), transparent 70%);
+  color: color-mix(in srgb, var(--success), white 50%);
+  border: 1px solid color-mix(in srgb, var(--success), transparent 50%);
+}
+body.light .badge-status-success {
+  color: var(--success);
 }
 
-/* css/tooltip.css */
+/* components/tooltip.css */
 .tooltip:focus::after,
 .tooltip:hover::after {
   opacity: 1;
@@ -399,7 +427,7 @@ body.light .badge-status {
   transform: translate(.4rem, 50%);
 }
 
-/* css/link.css */
+/* components/link.css */
 .link-primary {
   padding: var(--spacing-8) var(--spacing-16);
   border-radius: var(--border-radius-3px);
@@ -409,7 +437,65 @@ body.light .badge-status {
   background-color: color-mix(in srgb, var(--primary), transparent 70%);
 }
 
-/* css/table.css */
+/* components/modal.css */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+.modal {
+  background-color: var(--bg-layer1, #fff);
+  border: 1px solid var(--border, #ddd);
+  border-radius: var(--border-radius-6px, 8px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  padding: var(--spacing-16, 1rem) var(--spacing-20, 1.25rem);
+  width: 25rem;
+  min-height: 13rem;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(-20px);
+  opacity: 0;
+  transition: all 0.25s ease;
+}
+.modal-overlay.active .modal {
+  transform: translateY(0);
+  opacity: 1;
+}
+.modal-title {
+  text-align: center;
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text, #222);
+}
+.modal-message {
+  flex: 1;
+  margin-top: var(--spacing-12, 0.75rem);
+  color: var(--text, #555);
+  line-height: 1.5;
+}
+.modal-footer {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-8, 0.5rem);
+  margin-top: var(--spacing-16, 1rem);
+  padding-top: var(--spacing-8, 0.5rem);
+  border-top: 1px solid var(--border, #ddd);
+}
+
+/* content/table.css */
 table {
   min-width: 0;
 }
@@ -427,12 +513,11 @@ th {
   color: var(--text-muted);
 }
 tbody tr:hover {
-  background: var(--bg-layer2);
+  background-color: color-mix(in srgb, var(--bg-layer2), transparent 70%);
 }
 tbody tr td {
   min-width: 7rem;
   color: var(--text);
-  padding: var(--spacing-16) var(--spacing-12);
 }
 thead th,
 thead td {
@@ -445,7 +530,7 @@ tfoot td {
   border-top-style: solid;
 }
 
-/* css/tabs.css */
+/* content/tabs.css */
 .tabs {
   margin: var(--spacing-8);
   ul {
@@ -463,7 +548,7 @@ tfoot td {
   }
 }
 
-/* css/grid.css */
+/* content/grid.css */
 :root {
   --grid-maxWidth: 120rem;
   --grid-gutter: 2rem;
@@ -646,7 +731,7 @@ tfoot td {
   }
 }
 
-/* css/container.css */
+/* content/container.css */
 .container {
   width: 100%;
   margin: 0 auto;
@@ -677,7 +762,7 @@ tfoot td {
   }
 }
 
-/* css/form.css */
+/* form/form.css */
 form {
   padding: var(--spacing-8) var(--spacing-16);
 }
@@ -747,7 +832,7 @@ input[type=file]::file-selector-button {
   gap: var(--spacing-12);
 }
 
-/* css/search.css */
+/* form/search.css */
 .search-input {
   border: 1px solid var(--border);
   border-radius: var(--border-radius-6px);
@@ -781,7 +866,7 @@ input[type=file]::file-selector-button {
   }
 }
 
-/* css/image.css */
+/* other/image.css */
 .img-fluid {
   width: 100%;
   height: auto;
@@ -806,7 +891,7 @@ figure {
   }
 }
 
-/* css/utility.css */
+/* other/utility.css */
 .full-width {
   width: 100%;
 }
@@ -849,9 +934,6 @@ figure {
 .jc-space-beetween {
   justify-content: space-between;
 }
-.js-flex-end {
-  justify-content: flex-end;
-}
 .fs-48 {
   font-size: var(--font-48);
 }
@@ -880,9 +962,6 @@ figure {
 .text-bold {
   font-weight: bold;
 }
-.text-500 {
-  font-weight: 500;
-}
 .text-light {
   font-weight: 400;
 }
@@ -899,4 +978,4 @@ figure {
   border: 1px solid var(--border);
 }
 
-/* main.css */
+/* merge.css */

@@ -2,13 +2,13 @@
 <?=$this->extend('templates/dashboard')?>
 
 <?=$this->section('header')?>
-<link href="<?=base_url("css/dashboard-table.css")?>" rel="stylesheet">
+<link href="<?=base_url("resources/dashboard-table.css")?>" rel="stylesheet">
 <?=$this->endSection()?>
 
 <?=$this->section('content')?>
 
 
-<div class="dflex jc-space-beetween my-12">
+<div class="header-table">
 
     <h2 class="fs-32 mb-8"><?=esc($title??"Dashboard")?></h2>
 
@@ -40,14 +40,18 @@
         <tr>
             <th>ID</th>
             <th>Name</th>
-            <th>Age</th>
-            <th>City</th>
             <th></th>
         </tr>
         </thead>
 
         <tbody id="tableBody">
-
+            <?php foreach ($users as $user):?>
+            <tr>
+                <td><?=$user['id']?></td>
+                <td><?=$user['name']?></td>
+                <td><?=view_cell(\App\Cells\ActionsCell::class,['id'=>$user['id']])?></td>
+            </tr>
+            <?php endforeach;?>
         </tbody>
 
     </table>

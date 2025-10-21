@@ -15,7 +15,7 @@
         "ext-mbstring": "*",
         "laminas/laminas-escaper": "^2.17",
         "psr/log": "^3.0",
-        "monolog/monolog": "^3.9",
+        "monolog/monolog": "^3.9"
     },
     "require-dev": {
         "codeigniter/coding-standard": "^1.7",
