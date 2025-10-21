@@ -60,10 +60,14 @@
     padding: var(--spacing-4) var(--spacing-12);
 }
 .sidebar-menu .menu-item:hover{
-    background-color: var(--bg-layer2);
+    background-color: color-mix(in srgb, var(--primary), transparent 85%);
 }
 .sidebar-menu .menu-item.active{
-    background-color: var(--bg-layer2);
+    background-color: color-mix(in srgb, var(--primary), transparent 85%);
+    color: var(--primary);
+    svg{
+        color: var(--primary);
+    }
 }
 .sidebar-menu .menu-item-group{
     padding: var(--spacing-4) var(--spacing-16);

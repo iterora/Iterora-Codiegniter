@@ -11,14 +11,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 
 
-    <link rel="stylesheet" href="<?=base_url('resources/main.css')?>">
-    <link rel="stylesheet" href="<?=base_url('resources/dashboard.css')?>">
-
+    <link rel="stylesheet" href="<?=base_url('main.css')?>">
+    <link rel="stylesheet" href="<?=base_url('css/dashboard.css')?>">
 
     <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 
-
-    <?=$this->section('header')?>
+    <?=$this->renderSection('header')?>
 
 
 </head>
@@ -50,7 +48,7 @@
 
 </div>
 
-<?=$this->section('footer')?>
-
+<?=$this->renderSection('footer')?>
+<script type="module" defer src="<?=base_url("main.js")?>"></script>
 </body>
 </html>
