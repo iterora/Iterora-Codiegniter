@@ -39,3 +39,6 @@
 .actions .edit{
     color: var(--success);
 }
+.actions .detail{
+    color: grey;
+}

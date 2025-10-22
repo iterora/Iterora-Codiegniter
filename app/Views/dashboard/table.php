@@ -34,24 +34,27 @@
         </div>
     </div>
 
-
     <table class="table" id="table">
         <thead>
         <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th></th>
+            <?php foreach ($table->getThead() as $th):?>
+                <?=$th?>
+            <?php endforeach;?>
         </tr>
         </thead>
 
         <tbody id="tableBody">
-            <?php foreach ($users as $user):?>
+            <?php foreach ($table->getTbody() as $tr):?>
+
             <tr>
-                <td><?=$user['id']?></td>
-                <td><?=$user['name']?></td>
-                <td><?=view_cell(\App\Cells\ActionsCell::class,['id'=>$user['id']])?></td>
+                <?php foreach ($tr as $td):?>
+
+                <?=$td?>
+
+                <?php endforeach;?>
+
             </tr>
-            <?php endforeach;?>
+             <?php endforeach;?>
         </tbody>
 
     </table>

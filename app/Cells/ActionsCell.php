@@ -13,4 +13,10 @@ class ActionsCell extends Cell
     {
         return $this->view('actions',['id'=>$this->id]);
     }
+    public function getCellAsString($id): string
+    {
+        $this->id = $id;
+
+        return strval($this->view('actions',['id'=>$this->id]));
+    }
 }
