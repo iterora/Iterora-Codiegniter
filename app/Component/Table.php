@@ -4,7 +4,7 @@ namespace App\Component;
 
 use App\Cells\ActionsCell;
 
-class Table
+class Table implements HtmlComponent
 {
     private string $template;
     private ?array $data=null;
@@ -41,9 +41,9 @@ class Table
         return $this;
     }
 
-    public function withActionButtons(string $identityId,bool $status=false)
+    public function withActionButtons(string $identityId)
     {
-        $this->withActions = $status;
+        $this->withActions = true;
         $this->identityId  = $identityId;
 
         return $this;
@@ -115,11 +115,6 @@ class Table
 
     }
 
-    public function getView()
-    {
-        return strval(view($this->template,['table'=>$this]));
-    }
-
     public function getThead(): array
     {
         return $this->thead;
@@ -133,5 +128,10 @@ class Table
     public function getData(): ?array
     {
         return $this->data;
+    }
+
+    public function render(): string
+    {
+        return strval(view($this->template,['table'=>$this]));
     }
 }
